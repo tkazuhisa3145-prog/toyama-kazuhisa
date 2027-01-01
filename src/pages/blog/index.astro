@@ -7,8 +7,8 @@ import { site } from '../../site.config';
 import { getPosts } from '../../lib/posts';
 const posts = await getPosts();
 ---
-<Base title={`ブログ記事一覧｜${site.name}`} description="筋トレ、子どもの発達支援、放課後等デイサービス、職員の健康、福祉経営について書いた遠山和久のブログ記事の一覧です。" noindex={posts.length === 0} crumbs={[['ブログ', '/blog/']]}>
-  <PageHead title="ブログ" lead="筋トレ、子どもの発達支援、福祉の現場と経営について書いています。" />
+<Base title={`ブログ記事一覧｜${site.name}`} description="児童発達支援・放課後等デイサービス、AIを活かす福祉経営、筋トレ、職員の健康について書いた遠山和久のブログ記事の一覧です。" noindex={posts.length === 0} crumbs={[['ブログ', '/blog/']]}>
+  <PageHead title="ブログ" lead="筋トレ、子どもの発達支援、福祉の現場とAIを活かす経営について書いています。" />
   <div class="wrap page">
     <CategoryNav />
     <PostList posts={posts} />
