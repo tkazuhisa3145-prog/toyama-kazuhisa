@@ -3,6 +3,7 @@ dist/
 .astro/
 .env
 .vercel/
+.wrangler/
 
 # 公開リポジトリに載せない作業用ファイル
 旧版バックアップ/

@@ -3,7 +3,8 @@ no: 12
 title: 筋トレの原則から考えるスモールステップ療育
 description: 少しずつ負荷を上げる筋トレの原則を例えに、子どもの目標を小さく分けて進めるスモールステップの支援と、当てはめてはいけない点を考えます。
 category: development
-status: draft
+status: published
+date: 2027-01-01
 related: [training-and-welfare, one-step-easier]
 ---
 

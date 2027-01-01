@@ -3,7 +3,8 @@ no: 14
 title: 支援の5領域と子どもの身体づくり
 description: 放課後等デイサービスの支援で使われる「5領域」とは何か。それぞれの内容を整理し、身体を動かす活動とのつながりを、ガイドラインをもとに説明します。
 category: welfare
-status: draft
+status: published
+date: 2027-01-01
 related: [after-school-support-role, small-step-support]
 ---
 

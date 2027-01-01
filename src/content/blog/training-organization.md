@@ -3,7 +3,8 @@ no: 26
 title: 筋トレと組織経営に共通する成長の原理
 description: 目標、観察、負荷と休息、改善。身体づくりの4つの考え方を組織づくりの例えとして使い、人を数字だけで評価しないための注意点も考えます。
 category: management
-status: draft
+status: published
+date: 2027-01-01
 related: [training-and-welfare, staff-development]
 ---
 

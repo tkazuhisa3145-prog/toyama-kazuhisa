@@ -1,9 +1,9 @@
 // サイト全体の設定。本人が確認した情報だけを書く。
 export const site = {
   // true にすると検索対象になり、status: published の記事だけが表示される
-  published: false,
+  published: true,
   // 本番のドメイン（最後の / は付けない）
-  url: 'https://example.com',
+  url: 'https://toyamakazuhisa.com',
 
   name: '遠山和久',
   siteName: '遠山和久 公式ブログ',

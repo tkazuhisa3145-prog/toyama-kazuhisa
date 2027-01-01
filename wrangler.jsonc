@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers でこのサイト（dist フォルダー）を公開する設定
+  "name": "toyama-kazuhisa",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": "./dist/",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [{ "pattern": "toyamakazuhisa.com", "custom_domain": true }],
+  // 本番のドメイン以外では公開しない（同じ内容のページを増やさないため）
+  "workers_dev": false,
+  "preview_urls": false
+}

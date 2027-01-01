@@ -3,7 +3,8 @@ no: 21
 title: 筋トレから学ぶ新人職員の育成方法
 description: 新人職員に、何をどの順番で任せるか。段階を分けた目標、見本、フィードバック、振り返りという4つの流れで、無理のない育成を考えます。
 category: staff
-status: draft
+status: published
+date: 2027-01-01
 related: [small-step-support, staff-body-safety, training-organization]
 ---
 
