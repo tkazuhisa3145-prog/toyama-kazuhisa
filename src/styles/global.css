@@ -113,6 +113,9 @@ section { padding-block: clamp(60px, 8vw, 116px); }
 .rows div { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .rows dt { font-weight: 700; color: var(--deep); }
 .rows dd { margin: 0; }
+.profile-image { margin: 0 0 36px; }
+.profile-image img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.profile-image figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
 .profile-photo { width: 240px; border-radius: 999px 999px 0 0; margin-bottom: 24px; }
 
 .prose { font-size: 17px; line-height: 2; margin-top: 36px; }
