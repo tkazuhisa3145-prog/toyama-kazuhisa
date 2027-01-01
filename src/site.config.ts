@@ -16,7 +16,7 @@ export const site = {
   // 本人がチャットで伝えた情報
   kana: 'とおやま かずひさ',
   romaji: 'Toyama Kazuhisa',
-  activity: '放課後等デイサービスを運営',
+  activity: ['児童発達支援・放課後等デイサービスなど福祉施設を経営', '福祉施設経営コンサルティング・採用支援事業'],
   qualifications: '児童発達支援管理責任者　他多数あり',
 
   // 本人の実写で、公開の許諾があるものだけ。例：'/images/profile.jpg'

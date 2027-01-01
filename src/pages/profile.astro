@@ -24,7 +24,7 @@ const ld = [{ '@type': 'ProfilePage', url: `${site.url}/profile/`, mainEntity: {
     <h2>基本情報</h2>
     <dl class="rows">
       <div><dt>名前</dt><dd>{site.name}（{site.kana} / {site.romaji}）</dd></div>
-      <div><dt>活動</dt><dd>{site.activity}</dd></div>
+      <div><dt>活動</dt>{site.activity.map((a) => <dd>{a}</dd>)}</div>
       <div><dt>資格</dt><dd>{site.qualifications}</dd></div>
     </dl>
     <h2>発信しているテーマ</h2>
