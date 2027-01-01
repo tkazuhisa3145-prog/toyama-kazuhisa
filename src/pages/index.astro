@@ -1,52 +1,75 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
+import Scene from '../components/Scene.astro';
+import Crowd from '../components/Crowd.astro';
 import { site, author, categories, categoryIds } from '../site.config';
 import { getPosts } from '../lib/posts';
-const posts = (await getPosts()).slice(0, 5);
+const posts = (await getPosts()).slice(0, 4);
 ---
 <Base>
   <div class="hero">
-    <figure>
-      <img src="/images/training-ai.webp" alt="ケーブルマシンでトレーニングする男性のイメージ画像（AI生成）" width="1440" height="960" fetchpriority="high" />
-      <figcaption>AI生成によるイメージ画像（本人の写真ではありません）</figcaption>
-    </figure>
+    <picture>
+      <source media="(max-width: 860px)" srcset="/images/hero-tall-ai.webp" width="900" height="1024" />
+      <img src="/images/hero-wide-ai.webp" alt="ケーブルマシンでトレーニングする男性のイメージ画像（AI生成）" width="2436" height="1024" fetchpriority="high" />
+    </picture>
     <div class="wrap hero-in">
       <h1><span>身体を鍛え、</span><span>人を育て、</span><span>未来をつくる。</span></h1>
-      <p class="sub">{site.subCopy}</p>
-      <p class="who">{site.name}｜筋トレ × 発達支援 × 福祉経営</p>
       <a class="button" href="/profile/">プロフィールを見る</a>
     </div>
+    <Crowd />
   </div>
-  <section class="white">
+
+  <section class="intro">
     <div class="wrap split">
-      <h2 class="sec-title">筋トレと福祉は、<br />どこでつながるのか。</h2>
+      <div>
+        <h2 class="sec-title">身体づくりから、<br />人づくりへ。</h2>
+        <p class="who">{site.name}｜筋トレ × 発達支援 × 福祉経営</p>
+      </div>
       <div>
         <p>目標を決める。続ける。その人に合わせる。休む。観察して、直す。身体づくりで大切なことは、福祉の現場で人を支え、育てるときの考え方とも重なります。</p>
         <p>ただし、筋トレの原則は考え方の例えです。大人の負荷を、子どもの支援にそのまま当てはめることはしません。子ども一人ひとりの個性とペースを尊重しながら、現場に役立つ形で考えていきます。</p>
       </div>
     </div>
   </section>
-  <section>
+
+  <section class="themes">
     <div class="wrap">
-      <h2 class="sec-title">5つのテーマ</h2>
-      <div class="cats">
-        {categoryIds.map((id) => <a href={`/category/${id}/`}><h3>{categories[id].label}</h3><p>{categories[id].lead}</p></a>)}
+      <h2 class="sec-title">一人の身体から、みんなの未来まで。</h2>
+      <p class="themes-lead">5つのテーマで書いています。</p>
+      <ul>
+        {categoryIds.map((id, i) => (
+          <li style={`--i:${i}`}><a href={`/category/${id}/`}><Scene id={id} /><span class="theme-text"><h3>{categories[id].label}</h3><span>{categories[id].lead}</span></span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="message">
+    <div class="wrap">
+      <h2>「できた」は、<br />ひとりでは生まれない。</h2>
+      <div class="message-text">
+        <p>子どもが一歩を踏み出すとき、<br />そばには、待っている人がいます。</p>
+        <p>その人が元気でいられるように、<br />支える仲間と、組織があります。</p>
+        <p>だから、自分の身体を整えることも、<br />人を育てることも、経営も、<br />ひとつにつながっている。</p>
       </div>
     </div>
   </section>
-  <section class="white">
+
+  <section>
     <div class="wrap">
       <h2 class="sec-title">最新記事</h2>
       <PostList posts={posts} heading="h3" />
-      <p class="more"><a href="/blog/">記事をすべて見る</a></p>
+      <p class="more"><a class="button" href="/blog/">記事をすべて見る</a></p>
     </div>
   </section>
-  <section>
+
+  <section class="writer">
     <div class="wrap split">
       <h2 class="sec-title">書いている人</h2>
       <div>
-        <p><strong>{site.name}</strong>（{site.kana}）<br />{author}</p>
+        <p class="writer-name">{site.name}<span>{site.kana}</span></p>
+        <p>{author}</p>
         <p><a href="/profile/">{site.name}のプロフィール</a></p>
       </div>
     </div>

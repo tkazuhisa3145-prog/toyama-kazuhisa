@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { site, categories, categoryIds } from '../site.config';
 import { person, personId } from '../lib/schema';
 const ld = [{ '@type': 'ProfilePage', url: `${site.url}/profile/`, mainEntity: { '@id': personId } }, person];
@@ -9,9 +10,8 @@ const ld = [{ '@type': 'ProfilePage', url: `${site.url}/profile/`, mainEntity: {
   description="遠山和久のプロフィールと、このサイトで発信する身体づくり・子どもの発達支援・福祉経営のテーマを紹介します。"
   type="profile" crumbs={[['プロフィール', '/profile/']]} jsonLd={ld}
 >
+  <PageHead title={site.name} lead={site.subCopy} scene="management" />
   <div class="wrap page narrow">
-    <h1>{site.name}</h1>
-    <p class="lead">{site.subCopy}</p>
     {site.profilePhoto && <img class="profile-photo" src={site.profilePhoto} alt={`${site.name}の写真`} width="480" height="600" />}
     <p>身体を鍛えること、人を育てること、組織を成長させること。</p>
     <p>一見異なる分野にも、目標を立て、自分の状態を理解し、小さな積み重ねを続けるという共通点があります。</p>

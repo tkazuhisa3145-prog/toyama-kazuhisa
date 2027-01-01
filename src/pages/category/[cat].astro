@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
 import PostList from '../../components/PostList.astro';
 import CategoryNav from '../../components/CategoryNav.astro';
 import { site, categories, categoryIds, type CategoryId } from '../../site.config';
@@ -10,9 +11,8 @@ const c = categories[cat];
 const posts = (await getPosts()).filter((p) => p.data.category === cat);
 ---
 <Base title={`${c.title}｜${site.name}`} description={c.description} noindex={posts.length === 0} crumbs={[['ブログ', '/blog/'], [c.label, `/category/${cat}/`]]}>
+  <PageHead title={c.title} lead={c.description} scene={cat} />
   <div class="wrap page">
-    <h1>{c.title}</h1>
-    <p class="lead">{c.description}</p>
     <CategoryNav current={cat} />
     <PostList posts={posts} />
   </div>

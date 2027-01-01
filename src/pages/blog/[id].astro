@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Scene from '../../components/Scene.astro';
 import PostList from '../../components/PostList.astro';
 import { site, author, categories } from '../../site.config';
 import { getPosts, formatDate, isoDate, statusLabel } from '../../lib/posts';
@@ -28,6 +29,7 @@ const ld = [
 ---
 <Base title={`${title}｜${site.name}`} description={description} type="article" jsonLd={ld} crumbs={[['ブログ', '/blog/'], [c.label, `/category/${category}/`], [title, `/blog/${post.id}/`]]}>
   <article class="wrap page narrow">
+    <div class="post-scene"><Scene id={category} /></div>
     <h1>{title}</h1>
     <div class="meta">
       <span>著者：<a href="/profile/">{site.name}</a></span>

@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Scene from './Scene.astro';
 import { categories } from '../site.config';
 import { formatDate, isoDate, statusLabel } from '../lib/posts';
 interface Props { posts: CollectionEntry<'blog'>[]; heading?: 'h2' | 'h3'; }
@@ -9,11 +10,15 @@ const { posts, heading: H = 'h2' } = Astro.props;
   <ul class="posts">
     {posts.map(({ id, data }) => (
       <li>
-        <div class="meta">
-          <span>{categories[data.category].label}</span>
-          {data.date ? <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time> : <span class="status">{statusLabel[data.status]}</span>}
+        <Scene id={data.category} />
+        <div>
+          <div class="meta">
+            <span>{categories[data.category].label}</span>
+            {data.date ? <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time> : <span class="status">{statusLabel[data.status]}</span>}
+          </div>
+          <H><a href={`/blog/${id}/`}>{data.title}</a></H>
+          <p>{data.description}</p>
         </div>
-        <div><H><a href={`/blog/${id}/`}>{data.title}</a></H><p>{data.description}</p></div>
       </li>
     ))}
   </ul>

@@ -1,0 +1,12 @@
+---
+import Scene from './Scene.astro';
+import type { CategoryId } from '../site.config';
+interface Props { title: string; lead?: string; scene?: CategoryId; }
+const { title, lead, scene } = Astro.props;
+---
+<div class="page-head">
+  <div class="wrap">
+    <div><h1>{title}</h1>{lead && <p>{lead}</p>}</div>
+    {scene && <Scene id={scene} />}
+  </div>
+</div>
