@@ -1,0 +1,88 @@
+---
+import '@fontsource/zen-kaku-gothic-new/700.css';
+import '@fontsource/zen-kaku-gothic-new/900.css';
+import '../styles/global.css';
+import { site, categories, categoryIds } from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article' | 'profile';
+  noindex?: boolean;
+  crumbs?: [string, string][];
+  jsonLd?: object[];
+}
+const { title = site.title, description = site.description, type = 'website', noindex = false, crumbs = [], jsonLd = [] } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, site.url).href;
+const hidden = noindex || !site.published;
+const trail: [string, string][] = [['ホーム', '/'], ...crumbs];
+
+const graph = [
+  { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.siteName, url: `${site.url}/`, inLanguage: 'ja' },
+  ...(crumbs.length
+    ? [{
+        '@type': 'BreadcrumbList',
+        itemListElement: trail.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + href })),
+      }]
+    : []),
+  ...jsonLd,
+];
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+const nav = [['/profile/', 'プロフィール'], ['/blog/', 'ブログ'], ['/contact/', 'お問い合わせ']];
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#11181D" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.siteName} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline type="application/ld+json" set:html={ld} />
+  </head>
+  <body>
+    <a class="skip" href="#main">本文へ移動</a>
+    {!site.published && <div class="preview">確認用の表示です（検索には出ません）</div>}
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href="/">{site.name}<span>公式ブログ</span></a>
+        <nav aria-label="メインメニュー">
+          <ul>{nav.map(([href, label]) => <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>)}</ul>
+        </nav>
+      </div>
+    </header>
+    {crumbs.length > 0 && (
+      <nav class="crumbs wrap" aria-label="現在の場所">
+        <ol>{trail.map(([name, href], i) => <li>{i < trail.length - 1 ? <a href={href}>{name}</a> : <span aria-current="page">{name}</span>}</li>)}</ol>
+      </nav>
+    )}
+    <main id="main"><slot /></main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <div>
+          <a class="brand" href="/">{site.name}<span>公式ブログ</span></a>
+          <p>{site.subCopy}</p>
+        </div>
+        <nav aria-label="カテゴリー"><ul>{categoryIds.map((id) => <li><a href={`/category/${id}/`}>{categories[id].label}</a></li>)}</ul></nav>
+        <nav aria-label="サイト情報">
+          <ul>
+            {nav.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+            <li><a href="/privacy/">プライバシー</a></li>
+            {site.links.map((l) => <li><a href={l.url} rel="me noopener">{l.label}</a></li>)}
+          </ul>
+        </nav>
+        <p class="copyright">© {new Date().getFullYear()} {site.name}</p>
+      </div>
+    </footer>
+  </body>
+</html>

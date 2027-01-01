@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, categories, categoryIds } from '../site.config';
+import { person, personId } from '../lib/schema';
+const ld = [{ '@type': 'ProfilePage', url: `${site.url}/profile/`, mainEntity: { '@id': personId } }, person];
+---
+<Base
+  title="遠山和久 プロフィール｜身体づくりから人づくりへ"
+  description="遠山和久のプロフィールと、このサイトで発信する身体づくり・子どもの発達支援・福祉経営のテーマを紹介します。"
+  type="profile" crumbs={[['プロフィール', '/profile/']]} jsonLd={ld}
+>
+  <div class="wrap page narrow">
+    <h1>{site.name}</h1>
+    <p class="lead">{site.subCopy}</p>
+    {site.profilePhoto && <img class="profile-photo" src={site.profilePhoto} alt={`${site.name}の写真`} width="480" height="600" />}
+    <p>身体を鍛えること、人を育てること、組織を成長させること。</p>
+    <p>一見異なる分野にも、目標を立て、自分の状態を理解し、小さな積み重ねを続けるという共通点があります。</p>
+    <p>このサイトでは、筋トレと身体づくり、子どもの発達支援、放課後等デイサービスの現場と制度、職員の健康、人材育成、福祉経営について考えていきます。</p>
+    <p>子ども一人ひとりの個性やペースを尊重すること。働く人が健康で成長できる環境を考えること。そして、関わる人の可能性を広げること。</p>
+    <p>身体づくりを入口に、学び、実践し、改善を続けるための考え方を発信していきます。</p>
+    <h2>基本情報</h2>
+    <dl class="rows">
+      <div><dt>名前</dt><dd>{site.name}（{site.kana} / {site.romaji}）</dd></div>
+      <div><dt>年齢</dt><dd>{site.age}</dd></div>
+      <div><dt>活動</dt><dd>{site.activity}</dd></div>
+      <div><dt>資格</dt><dd>{site.qualifications.join('、')}</dd></div>
+    </dl>
+    <h2>発信しているテーマ</h2>
+    <ul>{categoryIds.map((id) => <li><a href={`/category/${id}/`}>{categories[id].label}</a></li>)}</ul>
+  </div>
+</Base>

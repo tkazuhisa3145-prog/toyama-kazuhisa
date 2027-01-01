@@ -1,0 +1,70 @@
+// サイト全体の設定。本人が確認した情報だけを書く。
+export const site = {
+  // true にすると検索対象になり、status: published の記事だけが表示される
+  published: false,
+  // 本番のドメイン（最後の / は付けない）
+  url: 'https://example.com',
+
+  name: '遠山和久',
+  siteName: '遠山和久 公式ブログ',
+  title: '遠山和久 公式ブログ｜筋トレ・療育・福祉経営',
+  description:
+    '遠山和久のブログ。筋トレを通じた身体づくり、子どもの発達支援、放課後等デイサービス、職員の健康と福祉経営について考えます。',
+  copy: '身体を鍛え、人を育て、未来をつくる。',
+  subCopy: '身体づくりから、人づくりへ。',
+
+  // 本人がチャットで伝えた情報
+  kana: 'とおやま かずひさ',
+  romaji: 'Toyama Kazuhisa',
+  age: '35歳', // 誕生日が来たら更新する
+  activity: '放課後等デイサービスを運営',
+  qualifications: ['児童発達支援管理責任者'],
+
+  // 本人の実写で、公開の許諾があるものだけ。例：'/images/profile.jpg'
+  profilePhoto: '',
+
+  contactFormUrl:
+    'https://docs.google.com/forms/d/e/1FAIpQLSdyTwqD9CRrc0Pe0vmi8mLfloh5_NluLAseJeJM8M785wux-w/viewform',
+
+  // 本人が管理しているSNSだけ。例：{ label: 'Instagram', url: 'https://...' }
+  links: [] as { label: string; url: string }[],
+};
+// 事業所名・所在地・対象年齢・営業日時は、本人の希望により載せない
+
+export const author =
+  '筋トレ・身体づくりと、子どもの発達支援、職員の健康、人材育成、福祉経営の接点をテーマに発信するブログの著者。';
+
+export const categories = {
+  training: {
+    label: '筋トレ・自己成長',
+    title: '筋トレと自己成長',
+    description: 'トレーニングから考える継続、目標設定、自己管理について紹介します。',
+    lead: '続ける工夫、目標の立て方、休み方。',
+  },
+  development: {
+    label: '子どもの身体づくりと発達支援',
+    title: '子どもの身体づくりと発達支援',
+    description: '子どもの個性を尊重した遊び、運動、スモールステップの支援を考えます。',
+    lead: '遊びや運動を、その子のペースで。',
+  },
+  welfare: {
+    label: '放課後等デイサービスの現場と制度',
+    title: '放課後等デイサービスの現場と制度',
+    description: '支援の考え方、制度、安全管理について情報を整理します。',
+    lead: '支援の5領域、制度、安全のこと。',
+  },
+  staff: {
+    label: '職員の健康と人材育成',
+    title: '職員の健康と人材育成',
+    description: '福祉職員の身体を守る環境づくりと人材育成を考えます。',
+    lead: '働く人の身体を守り、育つ環境をつくる。',
+  },
+  management: {
+    label: '福祉経営・経営哲学',
+    title: '福祉経営と組織づくり',
+    description: '福祉経営、組織の成長、継続的な改善について考えます。',
+    lead: '組織を育て、改善を続ける。',
+  },
+} as const;
+export type CategoryId = keyof typeof categories;
+export const categoryIds = Object.keys(categories) as CategoryId[];

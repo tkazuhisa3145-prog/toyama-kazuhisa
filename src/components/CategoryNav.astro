@@ -1,0 +1,10 @@
+---
+import { categories, categoryIds } from '../site.config';
+const { current } = Astro.props;
+---
+<nav aria-label="記事の絞り込み">
+  <ul class="chips">
+    <li><a href="/blog/" aria-current={!current ? 'page' : undefined}>すべて</a></li>
+    {categoryIds.map((id) => <li><a href={`/category/${id}/`} aria-current={current === id ? 'page' : undefined}>{categories[id].label}</a></li>)}
+  </ul>
+</nav>

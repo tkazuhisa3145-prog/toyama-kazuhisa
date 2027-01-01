@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+---
+<Base title={`お問い合わせ｜${site.name}`} description="遠山和久へのお問い合わせ。取材や講演のご依頼、記事へのご感想はこちらからお送りください。" crumbs={[['お問い合わせ', '/contact/']]}>
+  <div class="wrap page narrow">
+    <h1>お問い合わせ</h1>
+    <p>取材や講演のご依頼、記事へのご感想などを受け付けています。Googleフォームが開きます。</p>
+    <p class="more"><a class="button" href={site.contactFormUrl}>問い合わせフォームを開く</a></p>
+    <h2>送信の前に</h2>
+    <p>お子さんの氏名や診断名など、詳しい個人情報は書かないでください。健康や発達についての個別の診断や判断はできません。気になることがある場合は、医療機関や地域の相談窓口にご相談ください。</p>
+    <p>送信された情報の扱いは、<a href="/privacy/">プライバシー</a>をご覧ください。</p>
+  </div>
+</Base>

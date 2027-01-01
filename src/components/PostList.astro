@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { categories } from '../site.config';
+import { formatDate, isoDate, statusLabel } from '../lib/posts';
+interface Props { posts: CollectionEntry<'blog'>[]; heading?: 'h2' | 'h3'; }
+const { posts, heading: H = 'h2' } = Astro.props;
+---
+{posts.length === 0 ? <p>記事は準備中です。</p> : (
+  <ul class="posts">
+    {posts.map(({ id, data }) => (
+      <li>
+        <div class="meta">
+          <span>{categories[data.category].label}</span>
+          {data.date ? <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time> : <span class="status">{statusLabel[data.status]}</span>}
+        </div>
+        <div><H><a href={`/blog/${id}/`}>{data.title}</a></H><p>{data.description}</p></div>
+      </li>
+    ))}
+  </ul>
+)}

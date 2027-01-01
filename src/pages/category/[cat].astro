@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import CategoryNav from '../../components/CategoryNav.astro';
+import { site, categories, categoryIds, type CategoryId } from '../../site.config';
+import { getPosts } from '../../lib/posts';
+export const getStaticPaths = () => categoryIds.map((cat) => ({ params: { cat } }));
+const cat = Astro.params.cat as CategoryId;
+const c = categories[cat];
+const posts = (await getPosts()).filter((p) => p.data.category === cat);
+---
+<Base title={`${c.title}｜${site.name}`} description={c.description} noindex={posts.length === 0} crumbs={[['ブログ', '/blog/'], [c.label, `/category/${cat}/`]]}>
+  <div class="wrap page">
+    <h1>{c.title}</h1>
+    <p class="lead">{c.description}</p>
+    <CategoryNav current={cat} />
+    <PostList posts={posts} />
+  </div>
+</Base>

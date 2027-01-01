@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+---
+<Base title={`ページが見つかりません｜${site.name}`} description="お探しのページは見つかりませんでした。" noindex>
+  <div class="wrap page narrow">
+    <h1>ページが見つかりません</h1>
+    <p>URLが変わったか、ページが削除された可能性があります。<a href="/blog/">記事一覧</a>か<a href="/">トップページ</a>からお探しください。</p>
+  </div>
+</Base>

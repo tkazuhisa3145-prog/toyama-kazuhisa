@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.vercel/
+
+# 公開リポジトリに載せない作業用ファイル
+旧版バックアップ/
+docs/
+CLAUDE.md
+手順書.md
+.claude/
